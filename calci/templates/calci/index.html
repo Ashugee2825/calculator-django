@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Calculator</title>
+</head>
+<body>
+    <h1>Calculator</h1>
+    <form method="post" action="/calculator/">
+
+        <label for="num1">Number 1:</label>
+        <input type="number" id="num1" name="num1 required"><br><br>
+
+        <label for="num2">Number 2:</label>
+        <input type="number" id="num2" name="num2"><br><br>
+
+        <button type="submit" name="operation" value="ADD" >ADD</button>
+        <button type="submit" name="operation" value="SUBTRACT" >SUBTRACT</button>
+        <button type="submit" name="operation" value="MUL" >MUL</button>
+        <button type="submit" name="operation" value="DIV" >DIV</button><br><br>
+        {% csrf_token %}
+        
+
+    </form>
+    {% if result is not none %}
+            <h2>Result: {{ result }}</h2>
+        {% endif %}
+</body>
+</html>
